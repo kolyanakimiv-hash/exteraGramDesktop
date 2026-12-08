@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 exteraGram Desktop - Automated branding patcher.
@@ -120,6 +120,15 @@ def apply_branding(target_dir: str):
                         pass
             print(f"[ICON] Updated art PNG icons")
 
+    # 6. Patch MSYS2 URL in prepare.py
+    prepare_script = os.path.join(target_dir, "Telegram", "build", "prepare", "prepare.py")
+    if os.path.exists(prepare_script):
+        replacements = [
+            ("https://github.com/msys2/msys2-installer/releases/download/2025-08-30/msys2-base-x86_64-20250830.sfx.exe", 
+             "https://github.com/msys2/msys2-installer/releases/download/2024-05-07/msys2-base-x86_64-20240507.sfx.exe")
+        ]
+        total_patches += patch_file(prepare_script, replacements)
+
     print(f"=== Branding patches applied: {total_patches} modified entries ===")
     return total_patches
 
@@ -162,3 +171,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
